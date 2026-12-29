@@ -12,18 +12,12 @@ body{
   font-family:"Malgun Gothic","Apple SD Gothic Neo",sans-serif;
   color:#1d2428;overflow-x:hidden;position:relative
 }
-.bg-deco{
-  position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0
-}
-.cloud{
-  position:absolute;border-radius:999px;background:rgba(255,255,255,.22);
-  animation:floatX 18s linear infinite
-}
+.bg-deco{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+.cloud{position:absolute;border-radius:999px;background:rgba(255,255,255,.22);animation:floatX 18s linear infinite}
 .c1{width:140px;height:46px;top:8%;left:-160px;animation-duration:22s}
 .c2{width:95px;height:34px;top:24%;left:-120px;animation-duration:17s;animation-delay:-7s}
 .c3{width:170px;height:52px;top:72%;left:-190px;animation-duration:26s;animation-delay:-12s}
 @keyframes floatX{0%{transform:translateX(0)}100%{transform:translateX(130vw)}}
-
 #fxCanvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:30}
 #popLayer{position:fixed;inset:0;pointer-events:none;z-index:35;overflow:hidden}
 .pop-txt{
@@ -38,7 +32,6 @@ body{
   25%{opacity:1;transform:translate(-50%,-60%) scale(1.18)}
   100%{opacity:0;transform:translate(-50%,-150%) scale(.95)}
 }
-
 .wrap{position:relative;max-width:500px;margin:0 auto;z-index:5}
 .top{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px}
 h1{
@@ -47,28 +40,17 @@ h1{
 }
 .snd{
   border:3px solid #1d2428;border-bottom:6px solid #1d2428;border-radius:999px;
-  background:linear-gradient(180deg,#fff9db,#ffd43b);
-  padding:7px 13px;font-size:13px;font-weight:900;cursor:pointer;
-  transition:transform .08s ease
+  background:linear-gradient(180deg,#fff9db,#ffd43b);padding:7px 13px;font-size:13px;font-weight:900;cursor:pointer
 }
-.snd:active{transform:translateY(3px)}
 .snd.off{background:#cbd5e1;color:#475569}
-
 .tabs{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-bottom:12px}
 .tab{
   min-height:50px;border:3px solid #1d2428;border-bottom:6px solid #1d2428;
-  border-radius:20px;background:linear-gradient(180deg,#ffffff,#e2e8f0);
-  font-size:17px;font-weight:900;cursor:pointer;transition:transform .08s ease
+  border-radius:20px;background:linear-gradient(180deg,#ffffff,#e2e8f0);font-size:17px;font-weight:900;cursor:pointer
 }
-.tab:active{transform:translateY(3px)}
-.tab.on{
-  background:linear-gradient(180deg,#ffe066,#ff9f1c);
-  color:#1d2428;box-shadow:0 0 0 3px rgba(255,255,255,.55)
-}
-
+.tab.on{background:linear-gradient(180deg,#ffe066,#ff9f1c);color:#1d2428;box-shadow:0 0 0 3px rgba(255,255,255,.55)}
 .card{
-  position:relative;
-  background:linear-gradient(180deg,#fffef9 0%,#fff8e7 100%);
+  position:relative;background:linear-gradient(180deg,#fffef9 0%,#fff8e7 100%);
   border:4px solid #1d2428;border-bottom:10px solid #1d2428;border-radius:30px;
   padding:16px;box-shadow:0 18px 34px rgba(15,23,42,.35)
 }
@@ -80,117 +62,42 @@ h1{
   60%{transform:translateX(-6px)}
   80%{transform:translateX(6px)}
 }
-
-.prog-wrap{
-  height:16px;border:3px solid #1d2428;border-radius:999px;
-  background:#e2e8f0;overflow:hidden;margin-bottom:10px;padding:1.5px
-}
-.prog-bar{
-  height:100%;width:5%;border-radius:999px;
-  background:linear-gradient(90deg,#ff6b6b,#ffd93d,#6bcb77,#4d96ff);
-  background-size:200% 100%;animation:flow 3s linear infinite;
-  transition:width .35s cubic-bezier(.22,1,.36,1)
-}
+.prog-wrap{height:16px;border:3px solid #1d2428;border-radius:999px;background:#e2e8f0;overflow:hidden;margin-bottom:10px;padding:1.5px}
+.prog-bar{height:100%;width:5%;border-radius:999px;background:linear-gradient(90deg,#ff6b6b,#ffd93d,#6bcb77,#4d96ff);background-size:200% 100%;animation:flow 3s linear infinite;transition:width .35s ease}
 @keyframes flow{0%{background-position:0 50%}100%{background-position:200% 50%}}
-
 .hud{display:flex;justify-content:space-between;gap:6px;margin-bottom:12px;font-size:14px;font-weight:900}
-.chip{
-  padding:5px 12px;border:2.5px solid #1d2428;border-bottom:4px solid #1d2428;
-  border-radius:999px;background:#fff;box-shadow:inset 0 2px 0 rgba(255,255,255,.8)
-}
+.chip{padding:5px 12px;border:2.5px solid #1d2428;border-bottom:4px solid #1d2428;border-radius:999px;background:#fff}
 .chip.fire{background:linear-gradient(180deg,#ffedd5,#fdba74);color:#9a3412}
-.chip.fire.hot{background:linear-gradient(180deg,#ff8787,#ff595e);color:#fff;animation:pulse .6s ease infinite alternate}
-@keyframes pulse{from{transform:scale(1)}to{transform:scale(1.07)}}
+.chip.fire.hot{background:linear-gradient(180deg,#ff8787,#ff595e);color:#fff}
 .chip.pt{background:linear-gradient(180deg,#fef08a,#facc15);color:#713f12}
-
-.qbox{
-  position:relative;
-  background:linear-gradient(160deg,#e0f2fe 0%,#bae6fd 100%);
-  border:3.5px solid #1d2428;border-radius:24px;padding:20px 14px;
-  text-align:center;margin-bottom:14px;overflow:hidden;
-  box-shadow:inset 0 -5px 0 rgba(14,116,144,.16)
-}
-.qbox::after{
-  content:"";position:absolute;top:-50%;left:-70%;width:42%;height:200%;
-  background:linear-gradient(90deg,transparent,rgba(255,255,255,.55),transparent);
-  transform:rotate(24deg);animation:shine 4.2s ease-in-out infinite
-}
-@keyframes shine{0%,68%{left:-70%}100%{left:145%}}
-.guide{
-  position:relative;z-index:1;display:inline-block;padding:3px 12px;border-radius:999px;
-  background:#1d2428;color:#ffe066;font-size:13px;font-weight:900;margin-bottom:8px;letter-spacing:.3px
-}
-.main{position:relative;z-index:1;font-size:24px;font-weight:900;line-height:1.35;word-break:keep-all;color:#0f172a}
-
-.stamp{
-  display:none;position:absolute;right:10px;top:10px;z-index:2;
-  padding:4px 11px;border:3px solid #fff;border-radius:14px;
-  background:linear-gradient(180deg,#ff595e,#e11d48);color:#fff;
-  font-size:14px;font-weight:900;transform:rotate(11deg);box-shadow:0 4px 0 #1d2428
-}
-.stamp.on{display:inline-block;animation:stampPop .28s cubic-bezier(.2,1.6,.4,1)}
-@keyframes stampPop{0%{transform:scale(.3) rotate(11deg)}100%{transform:scale(1) rotate(11deg)}}
-
+.qbox{position:relative;background:linear-gradient(160deg,#e0f2fe 0%,#bae6fd 100%);border:3.5px solid #1d2428;border-radius:24px;padding:20px 14px;text-align:center;margin-bottom:14px;overflow:hidden}
+.guide{display:inline-block;padding:3px 12px;border-radius:999px;background:#1d2428;color:#ffe066;font-size:13px;font-weight:900;margin-bottom:8px}
+.main{font-size:24px;font-weight:900;line-height:1.35;word-break:keep-all;color:#0f172a}
+.stamp{display:none;position:absolute;right:10px;top:10px;padding:4px 11px;border:3px solid #fff;border-radius:14px;background:linear-gradient(180deg,#ff595e,#e11d48);color:#fff;font-size:14px;font-weight:900;transform:rotate(11deg)}
+.stamp.on{display:inline-block}
 .opts{display:grid;gap:10px;margin-bottom:12px}
-.opt{
-  position:relative;min-height:60px;padding:10px 14px;
-  border:3.5px solid #1d2428;border-bottom:7px solid #1d2428;
-  border-radius:20px;background:linear-gradient(180deg,#ffffff 0%,#f1f5f9 100%);
-  font-size:19px;font-weight:900;color:#1e293b;cursor:pointer;word-break:keep-all;
-  transition:transform .08s cubic-bezier(.2,1.5,.4,1),background .15s ease
-}
-.opt:active{transform:translateY(4px) scale(.985);border-bottom-width:3px}
-.opt.ok{
-  background:linear-gradient(180deg,#6bcb77,#22c55e);color:#052e16;
-  border-color:#052e16;box-shadow:0 0 0 4px rgba(34,197,94,.32)
-}
+.opt{min-height:60px;padding:10px 14px;border:3.5px solid #1d2428;border-bottom:7px solid #1d2428;border-radius:20px;background:linear-gradient(180deg,#ffffff 0%,#f1f5f9 100%);font-size:19px;font-weight:900;color:#1e293b;cursor:pointer;word-break:keep-all}
+.opt.ok{background:linear-gradient(180deg,#6bcb77,#22c55e);color:#052e16}
 .opt.no{background:linear-gradient(180deg,#ff8787,#ef4444);color:#fff}
-
-.msg{
-  min-height:42px;padding:10px 12px;border:3px solid #1d2428;border-radius:16px;
-  background:#fff;text-align:center;font-size:15px;font-weight:900;color:#334155;word-break:keep-all
-}
-
+.msg{min-height:42px;padding:10px 12px;border:3px solid #1d2428;border-radius:16px;background:#fff;text-align:center;font-size:15px;font-weight:900;color:#334155}
 .done{text-align:center;padding:12px 6px}
-.photo-wrap{
-  position:relative;width:210px;height:210px;margin:0 auto 16px;
-  border-radius:36px;overflow:hidden;border:4px solid #1d2428;
-  box-shadow:0 9px 0 #1d2428,0 0 0 7px #ffe066,0 18px 34px rgba(0,0,0,.28);
-  background:#fff3b0
-}
+.photo-wrap{position:relative;width:210px;height:210px;margin:0 auto 16px;border-radius:36px;overflow:hidden;border:4px solid #1d2428;box-shadow:0 9px 0 #1d2428,0 0 0 7px #ffe066;background:#fff3b0}
 .photo-wrap img{width:100%;height:100%;object-fit:cover;display:block}
-.photo-badge{
-  position:absolute;right:10px;bottom:10px;padding:5px 11px;border-radius:999px;
-  background:rgba(255,255,255,.94);border:2.5px solid #1d2428;
-  font-size:13px;font-weight:900;color:#be123c
-}
-.crown-badge{
-  display:inline-block;padding:4px 12px;margin-bottom:8px;border-radius:999px;
-  background:linear-gradient(180deg,#ffe066,#f59e0b);border:2.5px solid #1d2428;
-  font-size:14px;font-weight:900;color:#1d2428
-}
+.photo-badge{position:absolute;right:10px;bottom:10px;padding:5px 11px;border-radius:999px;background:rgba(255,255,255,.94);border:2.5px solid #1d2428;font-size:13px;font-weight:900;color:#be123c}
+.crown-badge{display:inline-block;padding:4px 12px;margin-bottom:8px;border-radius:999px;background:linear-gradient(180deg,#ffe066,#f59e0b);border:2.5px solid #1d2428;font-size:14px;font-weight:900}
 .done-t{font-size:30px;font-weight:900;margin:0 0 8px;color:#0f172a}
-.done-d{font-size:16px;font-weight:800;color:#475569;margin:0 0 16px;word-break:keep-all}
+.done-d{font-size:16px;font-weight:800;color:#475569;margin:0 0 16px}
 .done-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.act{
-  min-height:54px;border:3.5px solid #1d2428;border-bottom:7px solid #1d2428;
-  border-radius:19px;font-size:18px;font-weight:900;cursor:pointer
-}
-.act:active{transform:translateY(3px)}
+.act{min-height:54px;border:3.5px solid #1d2428;border-bottom:7px solid #1d2428;border-radius:19px;font-size:18px;font-weight:900;cursor:pointer}
 .act.sub{background:linear-gradient(180deg,#fffef7,#fde68a)}
 .act.pri{background:linear-gradient(180deg,#6bcb77,#22c55e);color:#052e16}
 .hide{display:none}
 </style>
 </head>
 <body>
-<div class="bg-deco">
-  <div class="cloud c1"></div>
-  <div class="cloud c2"></div>
-  <div class="cloud c3"></div>
-</div>
+<div class="bg-deco"><div class="cloud c1"></div><div class="cloud c2"></div><div class="cloud c3"></div></div>
 <canvas id="fxCanvas"></canvas>
 <div id="popLayer"></div>
-
 <div class="wrap">
   <div class="top">
     <h1>🎮 낱말 팡팡 퀴즈</h1>
@@ -200,7 +107,6 @@ h1{
     <button type="button" class="tab on" id="amBtn">☀️ 오전 판 (20칸)</button>
     <button type="button" class="tab" id="pmBtn">🌙 오후 판 (20칸)</button>
   </div>
-
   <div class="card" id="cardBox">
     <div id="playView">
       <div class="prog-wrap"><div class="prog-bar" id="progBar"></div></div>
@@ -217,12 +123,8 @@ h1{
       <div class="opts" id="opts"></div>
       <div class="msg" id="msg">알맞은 답을 톡! 눌러보세요.</div>
     </div>
-
     <div id="doneView" class="done hide">
-      <div class="photo-wrap">
-        <img src="./jia.jpg" alt="사랑하는 손녀 사진">
-        <span class="photo-badge">💖 지아</span>
-      </div>
+      <div class="photo-wrap"><img src="./jia.jpg" alt="사랑하는 손녀 사진"><span class="photo-badge">💖 지아</span></div>
       <span class="crown-badge" id="finalScore">👑 최종 0점</span>
       <p class="done-t" id="doneTitle">클리어! 수고했어요</p>
       <p class="done-d" id="doneDesc">오전 20칸을 멋지게 완주했어요!</p>
@@ -233,10 +135,95 @@ h1{
     </div>
   </div>
 </div>
-
 <script>
 (function(){
-  /* 난이도 한 단계 상향: 중상급 사자성어·유의어/반의어·맞춤법·속담·한자어 (총 60문항) */
   var SEED=[
     ["사자성어","상황에 따라 재치 있게 대처함: 임기( )( )",["응변","부동","무환","지계"],0,"임기응변(臨機應變)입니다."],
-    ["사자성어","
+    ["사자성어","남의 말이나 행동을 무턱대고 따라 함",["부화뇌동","권토중래","파죽지세","형설지공"],0,"부화뇌동(附和雷同)이에요."],
+    ["사자성어","실패 뒤에 힘을 길러 다시 도전함",["권토중래","와신상담","오리무중","유명무실"],0,"권토중래(捲土重來)입니다."],
+    ["사자성어","거침없이 밀고 나가는 기세",["파죽지세","격세지감","점입가경","설상가상"],0,"파죽지세(破竹之勢)예요."],
+    ["사자성어","안개 속처럼 갈피를 잡기 어려움",["오리무중","이심전심","일목요연","백발백중"],0,"오리무중(五里霧中)입니다."],
+    ["사자성어","이름만 있고 실속이 없음",["유명무실","금상첨화","다다익선","명약관화"],0,"유명무실(有名無實)이에요."],
+    ["사자성어","세월이 흘러 몰라보게 변한 느낌",["격세지감","동문서답","수수방관","각골난망"],0,"격세지감(隔世之感)입니다."],
+    ["사자성어","갈수록 더욱 재미있거나 심해짐",["점입가경","결자해지","감언이설","고육지책"],0,"점입가경(漸入佳境)이에요."],
+    ["유의어","‘추론하다’와 뜻이 가장 가까운 말은?",["미루어 짐작하다","단정하여 말하다","거짓으로 꾸미다","기억에서 지우다"],0,"추론은 미루어 헤아리는 뜻이에요."],
+    ["유의어","‘완곡하다’와 뜻이 가장 가까운 말은?",["부드럽고 간접적이다","날카롭고 직설적이다","거칠고 투박하다","느리고 게으르다"],0,"완곡은 돌려 부드럽게 말하는 뜻이에요."],
+    ["반의어","‘보수적’의 반대말은?",["진보적","전통적","안정적","신중한"],0,"보수적 ↔ 진보적이에요."],
+    ["반의어","‘추상적’의 반대말은?",["구체적","이론적","철학적","상상적"],0,"추상적 ↔ 구체적입니다."],
+    ["맞춤법","다음 중 올바른 표기는?",["금세 좋아졌다","금새 좋아졌다","금섺 좋아졌다","금세이 좋아졌다"],0,"‘금시에’의 준말은 ‘금세’예요."],
+    ["맞춤법","다음 중 올바른 표기는?",["웬일인지 모르겠다","왠일인지 모르겠다","왠지 일인지","웬지 모르겠다"],0,"‘어찌 된’은 ‘웬일’이 맞아요."],
+    ["속담","‘가재는 게 편’과 뜻이 통하는 상황은?",["비슷한 처지끼리 서로 감싸줌","남의 떡이 더 커 보임","작은 일에도 과장함","부지런히 일해 성공함"],0,"닮은 형편끼리 서로 두둔해요."],
+    ["속담","‘다 된 밥에 재 뿌리기’는 무슨 뜻?",["거의 끝난 일을 망쳐 버림","처음부터 다시 시작함","맛있는 음식을 나눔","실수를 미리 막음"],0,"잘 되던 일을 망친 경우예요."],
+    ["사자성어","처음 세운 뜻을 끝까지 지켜 나감",["초지일관","좌고우면","언어도단","풍전등화"],0,"초지일관(初志一貫)입니다."],
+    ["반의어","‘객관적’의 반대말은?",["주관적","공정적","과학적","논리적"],0,"객관적 ↔ 주관적이에요."],
+    ["유의어","‘간과하다’와 뜻이 가장 가까운 말은?",["대수롭지 않게 넘기다","꼼꼼하게 기록하다","앞장서서 돕다","끝까지 파고들다"],0,"간과는 무심히 지나쳐 버리는 뜻이에요."],
+    ["속담","‘배보다 배꼽이 더 크다’는 언제 쓰나?",["부수적인 비용이 본래보다 더 클 때","마음이 아주 넓을 때","밥을 많이 먹었을 때","예상보다 빨리 끝났을 때"],0,"덤이 본래보다 커진 상황이에요."]
+  ];
+  function shuffle(arr){var a=arr.slice();for(var x=a.length-1;x>0;x--){var r=Math.floor(Math.random()*(x+1));var t=a[x];a[x]=a[r];a[r]=t;}return a;}
+  var pool=shuffle(SEED),DECKS=[pool.slice(0,20),pool.slice(0,20)];
+  var ed=0,i=0,st=0,sc=0,lock=0,soundOn=1,audioCtx=null;
+  function showPop(text,isCombo){
+    var layer=document.getElementById("popLayer"),el=document.createElement("div");
+    el.className="pop-txt"+(isCombo?" combo":"");el.textContent=text;layer.appendChild(el);
+    setTimeout(function(){if(el.parentNode)el.parentNode.removeChild(el);},900);
+  }
+  var cvs=document.getElementById("fxCanvas"),ctx=cvs.getContext("2d"),parts=[],raf=0;
+  function resizeFx(){var dpr=Math.min(window.devicePixelRatio||1,2);cvs.width=window.innerWidth*dpr;cvs.height=window.innerHeight*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);}
+  resizeFx();window.addEventListener("resize",resizeFx);
+  function burst(count,big){
+    var cx=window.innerWidth/2,cy=big?window.innerHeight*.36:window.innerHeight*.44;
+    var cols=["#ff595e","#ffe066","#6bcb77","#4d96ff","#ff6b9d","#c084fc","#fff"];
+    for(var n=0;n<count;n++){var ang=Math.random()*Math.PI*2,spd=(big?5:3)+Math.random()*(big?8:6);parts.push({x:cx+(Math.random()-.5)*70,y:cy,vx:Math.cos(ang)*spd,vy:Math.sin(ang)*spd-(big?3.5:2),g:.2,size:(big?8:6)+Math.random()*6,rot:Math.random()*6.28,vr:(Math.random()-.5)*.28,col:cols[n%cols.length],life:1,decay:.015+Math.random()*.012});}
+    if(!raf)tickFx();
+  }
+  function tickFx(){
+    ctx.clearRect(0,0,window.innerWidth,window.innerHeight);
+    for(var j=parts.length-1;j>=0;j--){var p=parts[j];p.x+=p.vx;p.y+=p.vy;p.vy+=p.g;p.rot+=p.vr;p.life-=p.decay;if(p.life<=0){parts.splice(j,1);continue;}ctx.save();ctx.globalAlpha=Math.max(0,p.life);ctx.translate(p.x,p.y);ctx.rotate(p.rot);ctx.fillStyle=p.col;ctx.beginPath();ctx.arc(0,0,p.size/2,0,Math.PI*2);ctx.fill();ctx.restore();}
+    if(parts.length>0){raf=requestAnimationFrame(tickFx);}else{raf=0;}
+  }
+  function tone(freq,dur,type,delay,vol){if(!soundOn)return;try{var Ctx=window.AudioContext||window.webkitAudioContext;if(!Ctx)return;if(!audioCtx)audioCtx=new Ctx();if(audioCtx.state==="suspended")audioCtx.resume();var now=audioCtx.currentTime+(delay||0),o=audioCtx.createOscillator(),g=audioCtx.createGain();o.type=type||"triangle";o.frequency.setValueAtTime(freq,now);g.gain.setValueAtTime(.001,now);g.gain.exponentialRampToValueAtTime(vol||.13,now+.012);g.gain.exponentialRampToValueAtTime(.0008,now+dur);o.connect(g);g.connect(audioCtx.destination);o.start(now);o.stop(now+dur+.02);}catch(e){}}
+  function sfxClick(){tone(540,.05,"sine",0,.09);}
+  function sfxOk(combo){var b=combo>=3?720:660;tone(b,.08,"triangle",0,.14);tone(b*1.25,.12,"triangle",.07,.15);tone(b*1.5,.18,"sine",.14,.14);}
+  function sfxNo(){tone(220,.1,"sawtooth",0,.09);tone(165,.15,"sawtooth",.09,.08);}
+  function sfxDone(){tone(523,.1,"triangle",0,.13);tone(659,.1,"triangle",.1,.13);tone(784,.1,"triangle",.2,.14);tone(1046,.32,"sine",.3,.16);}
+  function render(){
+    lock=0;var playView=document.getElementById("playView"),doneView=document.getElementById("doneView");
+    if(i>=20){
+      playView.classList.add("hide");doneView.classList.remove("hide");
+      document.getElementById("finalScore").textContent="👑 최종 "+sc+"점";
+      document.getElementById("doneTitle").textContent=ed===0?"클리어! 수고했어요":"대성공! 오늘도 최고예요";
+      document.getElementById("doneDesc").textContent=ed===0?"오전 20칸을 멋지게 완주했어요!":"오후 20칸까지 완벽하게 마스터하셨어요!";
+      document.getElementById("nextEdBtn").textContent=ed===0?"🌙 오후 판":"☀️ 오전 판";
+      sfxDone();burst(70,true);return;
+    }
+    playView.classList.remove("hide");doneView.classList.add("hide");
+    var item=DECKS[ed][i];
+    document.getElementById("progBar").style.width=((i+1)/20*100)+"%";
+    document.getElementById("cnt").textContent=(i+1)+" / 20";
+    var stEl=document.getElementById("streak");stEl.textContent="🔥 "+st+"연승";stEl.classList.toggle("hot",st>=3);
+    document.getElementById("score").textContent="⭐ "+sc+"점";
+    document.getElementById("stamp").classList.remove("on");
+    document.getElementById("g").textContent=item[0];document.getElementById("m").textContent=item[1];
+    document.getElementById("msg").textContent="정답이라고 생각되는 버튼을 톡!";
+    var box=document.getElementById("opts");box.innerHTML="";
+    shuffle(item[2].map(function(txt,idx){return{txt:txt,ok:idx===item[3]};})).forEach(function(p){
+      var b=document.createElement("button");b.type="button";b.className="opt";b.textContent=p.txt;
+      b.onclick=function(){
+        if(lock)return;
+        if(p.ok){lock=1;st++;var gain=100+(st>=3?50:0);sc+=gain;b.classList.add("ok");sfxOk(st);burst(st>=3?28:18,false);showPop("+"+gain+"점!",false);if(st>=2)showPop("COMBO x"+st+"!",true);document.getElementById("stamp").classList.add("on");document.getElementById("msg").textContent="정답! "+item[4];setTimeout(function(){i++;render();},820);}
+        else{st=0;b.classList.add("no");document.getElementById("streak").textContent="🔥 0연승";document.getElementById("streak").classList.remove("hot");var card=document.getElementById("cardBox");card.classList.remove("shake");void card.offsetWidth;card.classList.add("shake");sfxNo();document.getElementById("msg").textContent="아쉬워요! 다시 한 번 골라보세요.";}
+      };
+      box.appendChild(b);
+    });
+  }
+  function setEd(nextEd){sfxClick();ed=nextEd;i=0;document.getElementById("amBtn").classList.toggle("on",ed===0);document.getElementById("pmBtn").classList.toggle("on",ed===1);render();}
+  document.getElementById("sndBtn").onclick=function(){soundOn=soundOn?0:1;var btn=document.getElementById("sndBtn");btn.textContent=soundOn?"🔊 소리 ON":"🔇 소리 OFF";btn.classList.toggle("off",!soundOn);if(soundOn)sfxClick();};
+  document.getElementById("amBtn").onclick=function(){setEd(0);};
+  document.getElementById("pmBtn").onclick=function(){setEd(1);};
+  document.getElementById("retryBtn").onclick=function(){sfxClick();var p=shuffle(SEED);DECKS=[p.slice(0,20),p.slice(0,20)];i=0;st=0;sc=0;render();};
+  document.getElementById("nextEdBtn").onclick=function(){setEd(ed===0?1:0);};
+  render();
+})();
+</script>
+</body>
+</html>
