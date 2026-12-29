@@ -96,6 +96,16 @@ h1{
   box-shadow:0 9px 0 #1d2428,0 0 0 7px #ffe066,0 0 36px rgba(255,224,102,.95);
   background:#fff3b0
 }
+.photo-flash{
+  position:absolute;inset:0;pointer-events:none;opacity:0;
+  background:linear-gradient(135deg,rgba(255,255,255,.98),rgba(255,240,150,.75) 55%,rgba(255,255,255,.95))
+}
+.done.celebrate .photo-flash{animation:imgFlash .85s ease-out 2}
+@keyframes imgFlash{
+  0%{opacity:1;transform:scale(1.06)}
+  45%{opacity:.65}
+  100%{opacity:0;transform:scale(1)}
+}
 .done.celebrate .photo-wrap{animation:photoBounce .75s cubic-bezier(.18,.95,.32,1.25),haloSpin 3.6s linear infinite}
 @keyframes photoBounce{0%{transform:scale(.45) rotate(-8deg)}60%{transform:scale(1.1) rotate(3deg)}100%{transform:scale(1) rotate(0)}}
 @keyframes haloSpin{
@@ -145,7 +155,11 @@ h1{
       <div class="msg" id="msg">알맞은 답을 톡! 눌러보세요.</div>
     </div>
     <div id="doneView" class="done hide">
-      <div class="photo-wrap"><img src="./jia.jpg" alt="사랑하는 손녀 사진"><span class="photo-badge">💖 지아</span></div>
+      <div class="photo-wrap">
+        <img src="./jia.jpg" alt="사랑하는 손녀 사진">
+        <div class="photo-flash"></div>
+        <span class="photo-badge">💖 지아</span>
+      </div>
       <span class="crown-badge" id="finalScore">👑 최종 0점</span>
       <p class="done-t" id="doneTitle">클리어! 수고했어요</p>
       <p class="done-d" id="doneDesc">오전 20칸을 멋지게 완주했어요!</p>
@@ -182,7 +196,7 @@ h1{
   ];
   function shuffle(arr){var a=arr.slice();for(var x=a.length-1;x>0;x--){var r=Math.floor(Math.random()*(x+1));var t=a[x];a[x]=a[r];a[r]=t;}return a;}
   var pool=shuffle(SEED),DECKS=[pool.slice(0,20),pool.slice(0,20)];
-  var ed=0,i=0,st=0,sc=0,lock=0,soundOn=1,audioCtx=null,bgmTimer=null,bgmStep=0;
+  var ed=0,i=0,st=0,sc=0,lock=0,soundOn=1,audioCtx=null,bgmTimer=null,bgmStopTimer=null,bgmStep=0;
 
   function showPop(text,isCombo){
     var layer=document.getElementById("popLayer"),el=document.createElement("div");
@@ -190,7 +204,6 @@ h1{
     setTimeout(function(){if(el.parentNode)el.parentNode.removeChild(el);},900);
   }
 
-  /* 파티클 + 쇼크웨이브 링 */
   var cvs=document.getElementById("fxCanvas"),ctx=cvs.getContext("2d"),parts=[],rings=[],raf=0;
   function resizeFx(){var dpr=Math.min(window.devicePixelRatio||1,2);cvs.width=window.innerWidth*dpr;cvs.height=window.innerHeight*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);}
   resizeFx();window.addEventListener("resize",resizeFx);
@@ -292,19 +305,31 @@ h1{
     }catch(e){}
   }
 
-  /* 부드러운 반복 배경음악(C major 7 아르페지오) */
-  var bgmNotes=[261.63,329.63,392.00,493.88, 293.66,349.23,440.00,523.25, 246.94,329.63,392.00,493.88, 261.63,392.00,523.25,659.25];
+  /* 속도감 있는 업템포 BGM (10초 제한 자동 종료) */
+  var bgmNotes=[
+    523.25,659.25,783.99,1046.5, 587.33,698.46,880.0,1046.5,
+    493.88,659.25,783.99,987.77, 523.25,783.99,1046.5,1318.5
+  ];
   function startBgm(){
     stopBgm();
     if(!soundOn)return;
+    bgmStep=0;
     bgmTimer=setInterval(function(){
       if(!soundOn)return;
       var freq=bgmNotes[bgmStep%bgmNotes.length];
+      var isBass=bgmStep%4===0;
       bgmStep++;
-      tone(freq,0.42,"sine",0,0.022);
-    },520);
+      tone(freq,0.16,"square",0,0.018);
+      if(isBass)tone(freq*0.5,0.2,"triangle",0,0.032);
+    },240);
+    bgmStopTimer=setTimeout(function(){
+      stopBgm();
+    },10000);
   }
-  function stopBgm(){if(bgmTimer){clearInterval(bgmTimer);bgmTimer=null;}}
+  function stopBgm(){
+    if(bgmTimer){clearInterval(bgmTimer);bgmTimer=null;}
+    if(bgmStopTimer){clearTimeout(bgmStopTimer);bgmStopTimer=null;}
+  }
 
   function sfxClick(){tone(540,.05,"sine",0,.09);}
   function sfxOk(combo){var b=combo>=3?720:660;tone(b,.08,"triangle",0,.14);tone(b*1.25,.12,"triangle",.07,.15);tone(b*1.5,.18,"sine",.14,.14);}
@@ -317,6 +342,7 @@ h1{
   function render(){
     lock=0;var playView=document.getElementById("playView"),doneView=document.getElementById("doneView");
     if(i>=20){
+      stopBgm();
       playView.classList.add("hide");doneView.classList.remove("hide");
       doneView.classList.remove("celebrate");void doneView.offsetWidth;doneView.classList.add("celebrate");
       document.getElementById("finalScore").textContent="👑 최종 "+sc+"점";
@@ -346,7 +372,7 @@ h1{
       box.appendChild(b);
     });
   }
-  function setEd(nextEd){sfxClick();if(!bgmTimer&&soundOn)startBgm();ed=nextEd;i=0;document.getElementById("amBtn").classList.toggle("on",ed===0);document.getElementById("pmBtn").classList.toggle("on",ed===1);render();}
+  function setEd(nextEd){sfxClick();ed=nextEd;i=0;document.getElementById("amBtn").classList.toggle("on",ed===0);document.getElementById("pmBtn").classList.toggle("on",ed===1);render();if(soundOn)startBgm();}
   document.getElementById("sndBtn").onclick=function(){
     soundOn=soundOn?0:1;
     var btn=document.getElementById("sndBtn");
@@ -356,7 +382,7 @@ h1{
   };
   document.getElementById("amBtn").onclick=function(){setEd(0);};
   document.getElementById("pmBtn").onclick=function(){setEd(1);};
-  document.getElementById("retryBtn").onclick=function(){sfxClick();if(!bgmTimer&&soundOn)startBgm();var p=shuffle(SEED);DECKS=[p.slice(0,20),p.slice(0,20)];i=0;st=0;sc=0;render();};
+  document.getElementById("retryBtn").onclick=function(){sfxClick();var p=shuffle(SEED);DECKS=[p.slice(0,20),p.slice(0,20)];i=0;st=0;sc=0;render();if(soundOn)startBgm();};
   document.getElementById("nextEdBtn").onclick=function(){setEd(ed===0?1:0);};
   render();
 })();
